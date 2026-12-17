@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>orca sounds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+  <section id="landing">
+    <canvas id="orca"></canvas>
+
+    <div id="progress" aria-hidden="true"></div>
+    <div id="hint" class="center-note">[ wave your hand right → left ]</div>
+    <div id="diveWrap" class="center-note">
+      <button id="diveBtn">[ dive ]</button>
+      <div class="sub">or swipe up</div>
+    </div>
+    <div id="status"></div>
+
+    <div id="gate">
+      <div class="gate-inner">
+        <h1>[ orca sounds ]</h1>
+        <p>this project is on orca sounds and recognition. it plays sound, and uses your webcam for hand tracking.<br><br>nothing is recorded or uploaded.</p>
+        <button id="enterBtn">[ enter ]</button>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="dive">
+    <div class="stage">
+      <video id="vid" playsinline loop preload="auto"></video>
+      <div id="novid"><div>[ no video yet ]<br>add <code></code></div></div>
+    </div>
+
+    <button id="surface" class="ghost">[ surface ]</button>
+    <div id="picker"></div>
+    <div id="livetag"></div>
+
+    <div id="caption"></div>
+
+    <div id="analysis">
+      <div class="row">
+        <div class="axis"><span style="top:0">16k</span><span style="top:25%">12k</span><span style="top:50%">8k</span><span style="top:75%">4k</span></div>
+        <canvas id="spectro"></canvas>
+      </div>
+      <div class="row">
+        <div class="lanes"><span>clicks</span><span>whistles</span><span>pulsed</span></div>
+        <div class="tlwrap"><canvas id="timeline"></canvas><div id="playhead"></div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <canvas id="fx"></canvas>
+
+
+  <script src="https://unpkg.com/ml5@1.2.1/dist/ml5.min.js"></script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
